@@ -21,6 +21,7 @@
 </script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="top" id="top">
 <a class="brand" href="#inicio"><img src="media/logo-serra-prata.png" alt="Rocio Produções" width="52" height="48"></a>
@@ -37,7 +38,7 @@
 <div class="hero-veil"></div>
 <div class="hero-in">
 <p class="tag">Mentoria de atuação · 30 e 31 de janeiro · Petrópolis</p>
-<h1 class="t display">Seu monólogo pronto para <em>2027</em></h1>
+<h1 class="t display" data-split>Seu monólogo pronto para <em>2027</em></h1>
 <p class="lead">Com Bruno Lamberg. Para atores profissionais que querem trabalhar na TV, streaming e CINEMA.</p>
 <div class="cta-row">
 <a class="btn" href="#inscricao">Quero minha vaga</a>
@@ -59,9 +60,9 @@
 <section class="sec sec-roxo statement">
 <div class="wrap">
 <p class="eyebrow reveal">O método</p>
-<h2 class="t big reveal">Sem massagem.</h2>
+<h2 class="t big" data-split>Sem <em class="mark">massagem.</em></h2>
 <p class="lead reveal">O Bruno cobra porque acredita em você. É treino de verdade para quem tem meta e quer crescer.</p>
-<div class="method">
+<div class="method stack">
 <article class="mcard reveal">
 <p class="t mnum">01</p>
 <h3 class="t">A oficina</h3>
@@ -98,10 +99,12 @@
 </article>
 </div>
 <div class="book reveal">
+<span class="bk-111 t" data-count="111" aria-hidden="true">111</span>
 <p class="t bk-label">O livro dos textos</p>
 <h3 class="t">111 Monólogos Originais para Atores Contemporâneos, Vol. 1</h3>
 <p class="bk-by">de Vanessa Veiga · Showtime, 2021</p>
 <p>É daqui que sai o seu monólogo. São 111 textos curtos, de um a dois minutos, escritos para atores de todos os gêneros e feitos para o teste. Cada um traz perguntas de estímulo para você completar a cena com a sua própria história.</p>
+<p><strong>Ao fazer a inscrição, você recebe o livro em PDF.</strong></p>
 </div>
 </div>
 </section>
@@ -137,15 +140,19 @@
 </figure>
 </div>
 <h3 class="t hl-title reveal">Destaques da carreira</h3>
-<div class="hl">
-<div class="hl-item reveal"><b class="t">14+</b><span>anos de carreira no teatro, na televisão e no cinema.</span></div>
-<div class="hl-item reveal"><b class="t">TV Globo</b><span>Elenco da novela Dona de Mim (2025/2026), no papel do policial Jader.</span></div>
-<div class="hl-item reveal"><b class="t">Séries</b><span>Emergência 53 (Globoplay), Ângela Diniz: Assassinada e Condenada (HBO Max), Dom, O Mecanismo e Sob Pressão.</span></div>
-<div class="hl-item reveal"><b class="t">Cinema</b><span>Longa (Des)controle (2025), dirigido por Rosane Svartman.</span></div>
-<div class="hl-item reveal"><b class="t">Prêmios</b><span>Melhor Filme e Melhor Texto por Linha de um tempo qualquer, curta gravado inteiro em um celular durante a pandemia.</span></div>
-<div class="hl-item reveal"><b class="t">Nova York</b><span>Indicado a Melhor Ator Coadjuvante no Festival de Webséries de Nova York, pela websérie RED.</span></div>
-<div class="hl-item reveal"><b class="t">Formação</b><span>Escola de Teatro Martins Pena, Nu Espaço e Oficina de Atores Cesgranrio.</span></div>
-<div class="hl-item reveal"><b class="t">Professor</b><span>Ex-professor de PRÁTICA DE GRAVAÇÃO no Nu Espaço.</span></div>
+<div class="hl-rows">
+<div class="hl-row">
+<div class="hl-item"><b class="t">14+</b><span>anos de carreira no teatro, na televisão e no cinema.</span></div>
+<div class="hl-item"><b class="t">TV Globo</b><span>Elenco da novela Dona de Mim (2025/2026), no papel do policial Jader.</span></div>
+<div class="hl-item"><b class="t">Séries</b><span>Emergência 53 (Globoplay), Ângela Diniz: Assassinada e Condenada (HBO Max), Dom, O Mecanismo e Sob Pressão.</span></div>
+<div class="hl-item"><b class="t">Cinema</b><span>Longa (Des)controle (2025), dirigido por Rosane Svartman.</span></div>
+</div>
+<div class="hl-row rev">
+<div class="hl-item"><b class="t">Prêmios</b><span>Melhor Filme e Melhor Texto por Linha de um tempo qualquer, curta gravado inteiro em um celular durante a pandemia.</span></div>
+<div class="hl-item"><b class="t">Nova York</b><span>Indicado a Melhor Ator Coadjuvante no Festival de Webséries de Nova York, pela websérie RED.</span></div>
+<div class="hl-item"><b class="t">Formação</b><span>Escola de Teatro Martins Pena, Nu Espaço e Oficina de Atores Cesgranrio.</span></div>
+<div class="hl-item"><b class="t">Professor</b><span>Ex-professor de PRÁTICA DE GRAVAÇÃO no Nu Espaço.</span></div>
+</div>
 </div>
 </div>
 </section>
@@ -173,16 +180,18 @@
 <div class="wrap">
 <p class="eyebrow reveal">Programa</p>
 <h2 class="t title reveal">Dois dias, uma cena sua</h2>
-<div class="days">
-<article class="day reveal">
-<p class="t">Sábado 30</p>
+<div class="days" data-anim>
+<article class="day left">
+<p class="t when">Sábado 30</p>
 <h3 class="t">Preparação</h3>
-<p>Método, mercado e treino com o grupo.</p>
+<p class="chip">Manhã e tarde · 9h às 12h · 14h às 17h</p>
+<p>Abertura com método de trabalho, mercado e perguntas. Depois, a preparação individual com o grupo.</p>
 </article>
-<article class="day reveal">
-<p class="t">Domingo 31</p>
+<article class="day right">
+<p class="t when">Domingo 31</p>
 <h3 class="t">Gravação</h3>
-<p>Ensaio e gravação do seu monólogo.</p>
+<p class="chip">Manhã e tarde · 9h às 12h · 14h às 17h</p>
+<p>Ensaio e gravação individual do seu monólogo. Fecha com considerações finais e perguntas do grupo.</p>
 </article>
 </div>
 <p class="note reveal">9h às 12h · 14h às 17h · Presença nos dois dias inteiros</p>
@@ -198,19 +207,22 @@
 <article class="plan plan-main reveal">
 <p class="eyebrow">4 vagas</p>
 <h3 class="t">Participante</h3>
-<p class="price t">R$ 300</p>
+<p class="price t"><small>até 3x</small> R$ <span data-count="110">110</span></p>
+<p class="price-alt">ou R$ 300 à vista</p>
 <p>Prepara e grava o seu monólogo.</p>
+<p class="plan-rule">Venha de roupa de ensaio preta. Pedido do Bruno: aqui se trabalha de verdade, você vai suar e haverá toque.</p>
 <a class="btn" href="#inscricao">Garantir minha vaga</a>
 </article>
 <article class="plan reveal">
 <p class="eyebrow">6 vagas</p>
 <h3 class="t">Ouvinte</h3>
-<p class="price t">R$ 80</p>
+<p class="price t">R$ <span data-count="80">80</span></p>
 <p>Acompanha os dois dias de perto.</p>
+<p class="plan-rule">Participação como num seminário ou sala de aula: sem ficar saindo e entrando da sala.</p>
 <a class="btn btn-line" href="#inscricao">Quero ser ouvinte</a>
 </article>
 </div>
-<p class="note reveal">Pix, boleto ou cartão. Pagamento não reembolsável, devolvido só se a turma não completar. Vagas esgotadas? Lista de espera.</p>
+<p class="note reveal">R$ 300 à vista no Pix, boleto ou cartão em 1x. Parcelado: até 3x de R$ 110 (R$ 330 no total). Pagamento não reembolsável, devolvido só se a turma não completar. Vagas esgotadas? Lista de espera.</p>
 </div>
 </section>
 

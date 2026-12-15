@@ -117,6 +117,8 @@ a{color:inherit}
 .plan h3{font-size:34px}
 .plan .price{font-size:clamp(54px,8vw,76px);color:var(--vermelho)}
 .plan-main .price{color:var(--amarelo)}
+.plan .price small{font-size:.32em;letter-spacing:.04em;text-transform:uppercase;margin-right:.35em;vertical-align:.9em;opacity:.9}
+.plan .price-alt{margin:-.2em 0 1em;font-size:.95rem;opacity:.8}
 .plan p{margin:0}
 .plan .btn{margin-top:14px}
 
@@ -183,3 +185,152 @@ html{scroll-behavior:auto}
 .book h3{font-size:clamp(26px,3.6vw,38px);margin:8px 0 6px}
 .bk-by{font-weight:700;margin:0 0 12px}
 .book p:last-child{margin:0;max-width:720px}
+
+/* ===== variedade gráfica e animações ===== */
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--amarelo);transform:scaleX(0);transform-origin:0 50%;z-index:80}
+
+/* títulos palavra por palavra (máscara que sobe) */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.in .w>span,.hero .w>span{transform:none}
+.hero .w>span{animation:wup .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes wup{from{transform:translateY(110%)}}
+.in .w>span{transition-delay:calc(var(--i)*90ms)}
+.js [data-split]:not(.in):not(.display) .w>span{transform:translateY(110%)}
+
+/* marca-texto que varre a palavra */
+.mark{font-style:normal;position:relative;color:var(--roxo-fundo);z-index:0;padding:0 .12em}
+.mark::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--amarelo);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s .5s cubic-bezier(.7,0,.2,1)}
+.in .mark::before{transform:none}
+
+/* bordas: serra e corte diagonal entre seções */
+.sec-vermelho{position:relative}
+.sec-vermelho::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--vermelho);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/36px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/36px 100%}
+#vagas{margin-top:-48px;padding-top:calc(clamp(72px,11vw,128px) + 48px);clip-path:polygon(0 48px,100% 0,100% 100%,0 100%)}
+.statement{position:relative}
+.statement::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:var(--roxo);-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/36px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/36px 100%}
+
+/* método: cartões que empilham ao rolar, cada um de uma cor */
+.method.stack{display:block;margin-top:56px}
+.method.stack .mcard{display:grid;grid-template-columns:90px 1.05fr 1fr;grid-template-areas:"n t l" "n p l" "n w l";column-gap:32px;align-content:start;padding:36px;margin-bottom:24px;border-top:0;border-left:8px solid var(--amarelo);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.method.stack .mcard:hover{transform:none}
+.mcard .mnum{grid-area:n;font-size:clamp(54px,7vw,84px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--amarelo)}
+.mcard h3{grid-area:t;margin:0 0 14px}
+.mcard>p:not(.mnum):not(.mwarn){grid-area:p}
+.mcard ul{grid-area:l;align-self:center}
+.mcard .mwarn{grid-area:w}
+.mcard:nth-child(2){background:var(--vermelho);color:var(--branco);border-left-color:var(--roxo)}
+.mcard:nth-child(2) .mnum{-webkit-text-stroke-color:var(--branco)}
+.mcard:nth-child(2) li::before{background:var(--roxo-fundo)}
+.mcard:nth-child(2) .mwarn{color:var(--amarelo)}
+.mcard:nth-child(3){background:var(--amarelo);color:var(--roxo);border-left-color:var(--vermelho)}
+.mcard:nth-child(3) h3{color:var(--roxo)}
+.mcard:nth-child(3) .mnum{-webkit-text-stroke-color:var(--roxo)}
+.mcard:nth-child(3) li::before{background:var(--vermelho)}
+@media (min-width:900px){
+.method.stack .mcard{position:sticky;top:96px}
+.method.stack .mcard:nth-child(2){top:122px}
+.method.stack .mcard:nth-child(3){top:148px}
+}
+@media (max-width:899px){.method.stack .mcard{grid-template-columns:1fr;grid-template-areas:"n" "t" "p" "l" "w";row-gap:6px}.mcard ul{margin-top:10px}}
+
+/* livro: capa inclinada com 111 vazado */
+.book{position:relative;overflow:hidden}
+.js .book.reveal{transform:translateX(-60px) rotate(-1.5deg)}
+.js .book.reveal.in{transform:rotate(-.6deg)}
+.bk-111{position:absolute;right:-6px;top:50%;transform:translateY(-50%);font-size:clamp(120px,22vw,230px);line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(70,37,72,.22);pointer-events:none}
+.book>*:not(.bk-111){position:relative}
+
+/* reels: cada um entra de um jeito */
+.js .reel.reveal:nth-child(1){transform:translateX(-70px) rotate(-3deg)}
+.js .reel.reveal:nth-child(2){transform:translateY(70px) scale(.94)}
+.js .reel.reveal:nth-child(3){transform:translateX(70px) rotate(3deg)}
+.js .reel.reveal.in{transform:none}
+.reel-frame{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.js .reel.reveal:not(.in) .reel-frame{clip-path:inset(0 100% 0 0)}
+.reel figcaption b{display:inline-block;background:linear-gradient(var(--vermelho),var(--vermelho)) 0 100%/0 3px no-repeat;transition:background-size .5s}
+.reel:hover figcaption b{background-size:100% 3px}
+
+/* destaques da carreira: duas faixas em sentidos opostos */
+.hl-title{margin-bottom:24px}
+.hl-rows{margin:0 calc(50% - 50vw);overflow:hidden;display:grid;gap:16px;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
+.hl-row{display:flex;gap:16px;width:max-content;animation:hl 46s linear infinite}
+.hl-row.rev{animation-direction:reverse;animation-duration:54s}
+.hl-rows:hover .hl-row{animation-play-state:paused}
+@keyframes hl{to{transform:translateX(calc(-50% - 8px))}}
+.hl-item{width:290px;flex:none;background:var(--branco);padding:22px 24px;border-left:4px solid var(--vermelho)}
+.hl-row.rev .hl-item{background:var(--roxo);color:var(--prata);border-left-color:var(--amarelo)}
+.hl-row.rev .hl-item b{color:var(--amarelo)}
+.hl-item b{font-size:34px}
+
+/* retrato: cortina abre a foto, bloco vermelho desliza, lista entra da esquerda */
+.js .portrait-photo.reveal{opacity:1;transform:none}
+.js .portrait-photo img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.js .portrait-photo.in img{clip-path:inset(0)}
+.js .portrait-photo::before{transform:translate(60px,60px) scale(.6);opacity:0;transition:transform .9s .35s cubic-bezier(.2,.7,.2,1),opacity .6s .35s}
+.js .portrait-photo.in::before{transform:none;opacity:1}
+.js .gives li.reveal{transform:translateX(-48px)}
+.js .gives li.reveal.in{transform:none}
+.gives li{border-bottom:1px solid rgba(230,230,230,.18);padding-bottom:18px}
+.gives b{transition:transform .5s}
+.gives li:hover b{transform:translateX(8px) rotate(-4deg)}
+
+/* programa: linha do tempo que se desenha */
+.days{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 72px;margin-top:48px}
+.days::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--amarelo);transform:scaleY(0);transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+.days.in::before{transform:none}
+.day{position:relative;background:var(--branco);color:var(--roxo);padding:30px;border-radius:0;opacity:0;transition:opacity .8s .5s,transform .9s .5s cubic-bezier(.2,.7,.2,1)}
+.day.left{transform:translateX(-80px)}
+.day.right{transform:translateX(80px);margin-top:64px}
+.days.in .day{opacity:1;transform:none}
+.day::after{content:"";position:absolute;top:34px;width:22px;height:22px;background:var(--amarelo);border:4px solid var(--vermelho);border-radius:50%}
+.day.left::after{right:-83px}
+.day.right::after{left:-83px}
+.day .when{color:var(--vermelho);font-size:24px}
+.day h3{font-size:clamp(38px,5vw,54px);margin:8px 0 12px}
+.day .chip{display:inline-block;background:var(--roxo);color:var(--amarelo);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;margin:0 0 14px}
+.day p:last-child{margin:0}
+.day:hover{transform:none}
+@media (max-width:760px){
+.days{grid-template-columns:1fr;gap:24px;padding-left:34px}
+.days::before{left:10px;margin-left:0}
+.day.left,.day.right{transform:translateX(40px);margin-top:0}
+.day.left::after,.day.right::after{left:-34px;right:auto}
+}
+
+/* vagas: cartão inclina com o mouse; o principal brilha */
+.plan{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.plan:hover{box-shadow:0 24px 44px rgba(70,37,72,.28)}
+.plan-main{position:relative;overflow:hidden}
+.plan-main::after{content:"";position:absolute;inset:-40% auto -40% -60%;width:40%;background:linear-gradient(90deg,#0000,rgba(255,211,110,.22),#0000);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.plan .price{display:inline-block}
+
+/* perguntas: linha vermelha varre ao passar o mouse */
+.faq details{position:relative;border-top:0}
+.faq details::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--roxo)}
+.faq details::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--vermelho);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}
+.faq details:hover::after,.faq details[open]::after{transform:none}
+.js .faq details.reveal:nth-of-type(odd){transform:translateX(-40px)}
+.js .faq details.reveal:nth-of-type(even){transform:translateX(40px)}
+.js .faq details.reveal.in{transform:none}
+.faq details[open] summary{color:var(--vermelho)}
+
+/* sem movimento: tudo visível e estático */
+@media (prefers-reduced-motion:reduce){
+.progress{display:none}
+.w>span{transform:none!important}
+.mark::before{transform:none!important}
+.hl-rows{margin:0;overflow:visible;-webkit-mask:none;mask:none}
+.hl-row{flex-wrap:wrap;width:auto}
+.days::before{transform:none!important}
+.day{opacity:1!important;transform:none!important}
+.js .reel.reveal:not(.in) .reel-frame,.js .portrait-photo img{clip-path:none!important}
+}
+
+html,body{overflow-x:clip}
+.day p.t.when{color:var(--vermelho)}
+.plan.plan-main .eyebrow{color:var(--amarelo)}
+
+.plan .plan-rule{font-size:.92rem;opacity:.85;margin-top:-.2em}
+.bk-by+p+p{margin-top:.8em}

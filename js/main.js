@@ -98,4 +98,61 @@
       fo.observe(ifr);
     } else { load1(); }
   }
+  // ===== variedade: títulos por palavra, faixas, progresso, inclinação =====
+  // divide títulos em palavras (máscara que sobe)
+  document.querySelectorAll('[data-split]').forEach(function (el) {
+    var i = 0, nodes = Array.prototype.slice.call(el.childNodes);
+    el.textContent = '';
+    function word(node) {
+      var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++);
+      var s = document.createElement('span'); s.appendChild(node); w.appendChild(s); el.appendChild(w);
+    }
+    nodes.forEach(function (n) {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(function (p) {
+          if (/^\s+$/.test(p)) { el.appendChild(document.createTextNode(' ')); }
+          else if (p) { word(document.createTextNode(p)); }
+        });
+      } else { word(n); }
+    });
+  });
+  // observador genérico: marca .in quando aparece
+  var anims = document.querySelectorAll('[data-split],[data-anim]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var ao = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ao.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    anims.forEach(function (el) { ao.observe(el); });
+  } else { anims.forEach(function (el) { el.classList.add('in'); }); }
+
+  // faixas dos destaques: duplica o conteúdo para o laço ficar contínuo
+  if (!reduce) {
+    document.querySelectorAll('.hl-row').forEach(function (row) {
+      Array.prototype.slice.call(row.children).forEach(function (c) {
+        var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); row.appendChild(k);
+      });
+    });
+  }
+
+  // barra de progresso da leitura
+  var bar = document.querySelector('.progress');
+  if (bar && !reduce) {
+    var tick = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+    };
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  }
+
+  // cartões de preço inclinam com o mouse
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.plan').forEach(function (p) {
+      p.addEventListener('mousemove', function (e) {
+        var r = p.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        p.style.transform = 'perspective(700px) rotateY(' + (x * 9) + 'deg) rotateX(' + (-y * 9) + 'deg) translateY(-4px)';
+      });
+      p.addEventListener('mouseleave', function () { p.style.transform = ''; });
+    });
+  }
 })();
